@@ -1,0 +1,2 @@
+# Silence routine bootimage property probes from GMS and privileged apps
+dontaudit { gmscore_app priv_app priv_app_36 } build_bootimage_prop:file { getattr open read map };
