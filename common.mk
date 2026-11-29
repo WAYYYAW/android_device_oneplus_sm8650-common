@@ -236,6 +236,11 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.consumerir.xml
+
+# Consumer-facing remote control app plus its launcher icon overlay.
+# Only the app and sysconfig are pulled in here; the IR HAL itself is
+# supplied by hardware/oplus above.
+$(call inherit-product, vendor/oneplus/ir/config.mk)
 endif
 
 # Kernel
