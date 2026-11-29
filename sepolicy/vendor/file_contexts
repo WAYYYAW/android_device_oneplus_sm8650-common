@@ -1,0 +1,19 @@
+# Dolby Codec2 component store (IComponentStore/default1)
+#
+# The service is built from source by vendor/oneplus/dolby and registered as
+# a Codec2 HAL, so it must run in the mediacodec domain like the AOSP and QTI
+# equivalents. Without this label it falls back to the generic vendor_file
+# type and is denied at exec time.
+/vendor/bin/hw/vendor\.dolby\.media\.c2@1\.0-service    u:object_r:mediacodec_exec:s0
+
+# Dolby DMS HAL (vendor.dolby.hardware.dms@2.0::IDms).
+#
+# The blob ships with no file_contexts entry, so the binary falls back to
+# vendor_file. init then cannot compute a domain transition for it and, under
+# enforcing, refuses to define the service at all -- it never even appears in
+# init.svc, so the Dolby DAP effect can never be created.
+#
+# Reuse the audio HAL domain: it is an existing, valid target with
+# init_daemon_domain(), and it is already a hal_audio server, which lets it
+# register the IDms hwservice below.
+/vendor/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service    u:object_r:hal_audio_default_exec:s0
