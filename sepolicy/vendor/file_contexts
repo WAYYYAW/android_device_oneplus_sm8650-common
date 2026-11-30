@@ -17,3 +17,6 @@
 # init_daemon_domain(), and it is already a hal_audio server, which lets it
 # register the IDms hwservice below.
 /vendor/bin/hw/vendor\.dolby\.hardware\.dms@2\.0-service    u:object_r:hal_audio_default_exec:s0
+
+# DolbyManagerService's persistent DAX database.
+/data/vendor/dolby(/.*)?    u:object_r:vendor_dolby_data_file:s0

@@ -1,0 +1,11 @@
+allow hal_audio_default hal_audio_hwservice:hwservice_manager { add find };
+# The Dolby DMS HAL shares this domain. The audio HAL process calls IDms
+# over HwBinder and may pass binder references for callbacks, so allow
+# same-domain binder transactions (call + transfer).
+allow hal_audio_default self:binder { call transfer };
+
+# DolbyManagerService stores its DAX state in a SQLite database under
+# /data/vendor/dolby. The service shares the audio HAL domain, so permit the
+# database operations needed by SQLite without opening all vendor_data_file.
+allow hal_audio_default vendor_dolby_data_file:dir { create_dir_perms };
+allow hal_audio_default vendor_dolby_data_file:file create_file_perms;
