@@ -529,6 +529,13 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink
 
+# CatShare (Mutual Transfer Alliance / 互传)
+PRODUCT_PACKAGES += \
+    CatShare
+
+# Custom kernel enables CONFIG_SYSVIPC=y for Droidspaces, which diverges from GKI android-base.config
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Dolby Atmos
 # Pulls in the DAX effect libraries, the Dolby DMS/Codec2 HALs (whose
 # service is rebuilt from source so it links against this platform's
